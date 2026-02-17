@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edit Employee</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="container form-shell">
+    <div class="form-card">
+      <p class="eyebrow">Payroll System</p>
+      <h1>Edit Employee</h1>
+      <p class="subtitle">Update employee details and keep payroll records accurate.</p>
+      <form class="employee-form" action="/edit/<%= emp.id %>" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" value="<%= emp.name %>" required />
+        <label for="role">Role</label>
+        <input id="role" name="role" value="<%= emp.role %>" />
+        <label for="salary">Salary</label>
+        <input id="salary" name="salary" value="<%= emp.salary %>" />
+        <div class="actions">
+          <button type="submit">Save Changes</button>
+          <a class="btn ghost" href="/">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

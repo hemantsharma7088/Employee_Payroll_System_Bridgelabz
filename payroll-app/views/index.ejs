@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Payroll Dashboard</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Employees</h1>
+    <p><a class="btn" href="/add">Add Employee</a></p>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Role</th><th>Salary</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <% if (employees && employees.length) { %>
+          <% employees.forEach(function(emp){ %>
+            <tr>
+              <td><%= emp.name %></td>
+              <td><%= emp.role %></td>
+              <td><%= emp.salary %></td>
+              <td>
+                <a class="small" href="/edit/<%= emp.id %>">Edit</a>
+                <form class="inline" action="/delete/<%= emp.id %>" method="post" onsubmit="return confirm('Delete this employee?')">
+                  <button class="small danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        <% } else { %>
+          <tr><td colspan="4">No employees yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

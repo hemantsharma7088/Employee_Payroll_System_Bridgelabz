@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Employee</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="container form-shell">
+    <div class="form-card">
+      <p class="eyebrow">Payroll System</p>
+      <h1>Add Employee</h1>
+      <p class="subtitle">Create a new employee profile and set the initial payroll details.</p>
+      <form class="employee-form" action="/add" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" placeholder="e.g. Sarah Carter" required />
+        <label for="role">Role</label>
+        <input id="role" name="role" placeholder="e.g. Frontend Developer" />
+        <label for="salary">Salary</label>
+        <input id="salary" name="salary" placeholder="e.g. 85000" />
+        <div class="actions">
+          <button type="submit">Create</button>
+          <a class="btn ghost" href="/">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
